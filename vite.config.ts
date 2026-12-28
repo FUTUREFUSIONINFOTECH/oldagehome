@@ -14,18 +14,20 @@ export default defineConfig(() => {
       react(),
       tailwindcss(),
 
-      // Do not remove: Copies unbundled assets into dist
+      // Copy unbundled assets into dist
       {
         name: 'copy-unbundled-src-assets',
         apply: 'build',
-        closeBundle(error?: Error): void {
-          if (error) return;
 
+        closeBundle() {
           const distDir = path.resolve(__dirname, 'dist');
           const srcAssets = path.resolve(__dirname, 'src/assets');
-          const distAssets = path.resolve(distDir, 'src/assets');
+          const distAssets = path.resolve(
+            distDir,
+            'src/assets'
+          );
 
-          if (fs.existsSync(distDir) && fs.existsSync(srcAssets)) {
+          if (fs.existsSync(srcAssets)) {
             fs.cpSync(srcAssets, distAssets, {
               recursive: true,
               force: true,
@@ -54,7 +56,9 @@ export default defineConfig(() => {
     server: {
       hmr: process.env.DISABLE_HMR !== 'true',
       watch:
-        process.env.DISABLE_HMR === 'true' ? null : {},
+        process.env.DISABLE_HMR === 'true'
+          ? null
+          : {},
     },
   };
 });
